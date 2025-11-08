@@ -4,9 +4,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:ecommerce_app/screens/admin_panel_screen.dart';
 import 'package:ecommerce_app/widgets/product_card.dart';
 import 'package:ecommerce_app/screens/product_detail_screen.dart';
-import 'package:ecommerce_app/providers/cart_provider.dart'; // NEW
-import 'package:ecommerce_app/screens/cart_screen.dart'; // NEW
-import 'package:provider/provider.dart'; // NEW
+import 'package:ecommerce_app/providers/cart_provider.dart';
+import 'package:ecommerce_app/screens/cart_screen.dart';
+import 'package:ecommerce_app/screens/order_history_screen.dart'; // ✅ NEW
+import 'package:provider/provider.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -59,7 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ? 'Welcome, ${_currentUser!.email}'
             : 'Home'),
         actions: [
-          // ✅ Step 5: Cart badge
+          // ✅ Cart badge
           Consumer<CartProvider>(
             builder: (context, cart, child) {
               return Badge(
@@ -80,6 +81,20 @@ class _HomeScreenState extends State<HomeScreen> {
             },
           ),
 
+          // ✅ NEW: Order History button
+          IconButton(
+            icon: const Icon(Icons.receipt_long),
+            tooltip: 'My Orders',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const OrderHistoryScreen(),
+                ),
+              );
+            },
+          ),
+
+          // ✅ Admin Panel (only if admin)
           if (_userRole == 'admin')
             IconButton(
               icon: const Icon(Icons.admin_panel_settings),
@@ -92,6 +107,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 );
               },
             ),
+
+          // ✅ Logout
           IconButton(
             icon: const Icon(Icons.logout),
             tooltip: 'Logout',

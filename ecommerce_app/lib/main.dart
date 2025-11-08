@@ -29,7 +29,7 @@ void main() async {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key}); // ✅ add const constructor
+  const MyApp({super.key}); // ✅ const constructor
 
   @override
   Widget build(BuildContext context) {
@@ -44,6 +44,7 @@ class MyApp extends StatelessWidget {
   }
 }
 
+// ✅ Optional test page (kept from your original file)
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
